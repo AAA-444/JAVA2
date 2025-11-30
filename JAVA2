@@ -1,0 +1,60 @@
+public class Stack { 
+private int maxSize; 
+    private int top; 
+    private int[] stackArray; 
+ 
+    public Stack(int size) { 
+        maxSize = size; 
+        stackArray = new int[maxSize]; 
+        top = -1; 
+    } 
+ 
+    public void push(int value) { 
+        if (top < maxSize - 1) { 
+            stackArray[++top] = value; 
+            System.out.println("Pushed: " + value); 
+        } else { 
+            System.out.println("Stack is full. Cannot push " + value); 
+        } 
+    } 
+ 
+    public int pop() { 
+        if (!isEmpty()) { 
+            int value = stackArray[top--]; 
+            System.out.println("Popped: " + value); 
+
+            return value; 
+        } else { 
+            System.out.println("Stack is empty. Cannot pop."); 
+            return -1; // You can choose a different value to represent an empty stack 
+        } 
+    } 
+ 
+    public boolean isEmpty() { 
+        return top == -1; 
+    } 
+ 
+    public boolean isFull() { 
+        return top == maxSize - 1; 
+    } 
+ 
+    public static void main(String[] args) { 
+        Stack stack = new Stack(10); 
+ 
+        System.out.println("Is the stack empty? " + stack.isEmpty()); 
+        System.out.println("Is the stack full? " + stack.isFull()); 
+ 
+        // Pushing elements onto the stack 
+        for (int i = 1; i <= 10; i++) { 
+            stack.push(i * 10); 
+        } 
+ 
+        System.out.println("Is the stack empty? " + stack.isEmpty()); 
+        System.out.println("Is the stack full? " + stack.isFull()); 
+ 
+        // Popping elements from the stack 
+        for (int i = 1; i <= 5; i++) { 
+            stack.pop(); 
+        } 
+    } 
+} 
